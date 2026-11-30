@@ -87,6 +87,25 @@ automaticamente (`ddl-auto=update`).
 | GET    | `/pedidos` | Lista todos        |
 | POST   | `/pedidos` | Cria um pedido     |
 
+### Autenticação
+
+| Método | Rota          | Descrição                                                    |
+|--------|---------------|--------------------------------------------------------------|
+| POST   | `/auth/login` | Email e senha → token JWT. Campo vazio ou email inválido → 400 |
+
+### Notificações (exigem token)
+
+| Método | Rota                         | Descrição                                  |
+|--------|------------------------------|--------------------------------------------|
+| GET    | `/notificacoes`              | Notificações do usuário logado (mais nova primeiro) |
+| PATCH  | `/notificacoes/{id}/lida`    | Marca uma notificação própria como lida    |
+
+As notificações são criadas automaticamente quando um pedido é confirmado:
+o comprador recebe "Pedido #N confirmado" e cada vendedor recebe
+"Você vendeu Qx Produto". Elas são gravadas na mesma transação do pedido
+(se o pedido falha, nenhuma notificação é criada). Teste pelo terminal com
+`powershell -ExecutionPolicy Bypass -File http\notificacoes.ps1`.
+
 ## Exemplos
 
 **Criar usuário**

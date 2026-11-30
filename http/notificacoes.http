@@ -1,0 +1,43 @@
+# ============================================================
+# TESTES DE NOTIFICAÇÃO (IntelliJ HTTP Client)
+# Rode antes os passos 1 a 7 do pedidos.http: eles criam os usuários,
+# guardam {{tokenVendedor}}, {{tokenComprador}} e fazem um pedido.
+# Pelo terminal (PowerShell), use o notificacoes.ps1 desta pasta.
+# ============================================================
+
+### 1. Notificações do comprador — esperado 200, "Pedido #N confirmado..." com lida=false
+GET http://localhost:8080/notificacoes
+Authorization: Bearer {{tokenComprador}}
+
+> {% client.global.set("notificacaoId", response.body[0].id); %}
+
+### 2. Notificações do vendedor — esperado 200, "Você vendeu 2x Teclado no pedido #N"
+GET http://localhost:8080/notificacoes
+Authorization: Bearer {{tokenVendedor}}
+
+### 3. Sem token — esperado 401 "Autenticação necessária"
+GET http://localhost:8080/notificacoes
+
+### 4. Comprador marca a própria notificação como lida — esperado 200, lida=true
+PATCH http://localhost:8080/notificacoes/{{notificacaoId}}/lida
+Authorization: Bearer {{tokenComprador}}
+
+### 5. Vendedor tenta marcar a notificação do comprador — esperado 404
+PATCH http://localhost:8080/notificacoes/{{notificacaoId}}/lida
+Authorization: Bearer {{tokenVendedor}}
+
+# ============================================================
+# VALIDAÇÃO DO LOGIN (UC011, fluxo alternativo 2a)
+# ============================================================
+
+### 6. Login sem email e sem senha — esperado 400 "Informe a senha; Informe o email"
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{ "email": "", "senha": "" }
+
+### 7. Email mal formatado — esperado 400 "Email em formato inválido"
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{ "email": "naoeumemail", "senha": "senha123" }
