@@ -21,11 +21,14 @@ public class PedidoService {
     private final PedidoRepository pedidoRepository;
     private final UsuarioService usuarioService;
     private final ProdutoService produtoService;
+    private final NotificacaoService notificacaoService;
 
-    public PedidoService(PedidoRepository pedidoRepository, UsuarioService usuarioService, ProdutoService produtoService) {
+    public PedidoService(PedidoRepository pedidoRepository, UsuarioService usuarioService,
+                         ProdutoService produtoService, NotificacaoService notificacaoService) {
         this.pedidoRepository = pedidoRepository;
         this.usuarioService = usuarioService;
         this.produtoService = produtoService;
+        this.notificacaoService = notificacaoService;
     }
 
     @Transactional
@@ -52,7 +55,22 @@ public class PedidoService {
         }
 
         Pedido pedidoSalvo = pedidoRepository.save(pedido);
-        return PedidoResponse.fromEntity(pedidoSalvo);
+        PedidoResponse resposta = PedidoResponse.fromEntity(pedidoSalvo);
+
+        // Notificações automáticas de confirmação. Ficam DEPOIS do save e DENTRO
+        // da mesma transação: só são criadas se o pedido deu certo, e se algo
+        // falhar aqui o pedido inteiro é desfeito (tudo ou nada, RNF03).
+        notificacaoService.notificar(comprador,
+                "Pedido #" + pedidoSalvo.getId() + " confirmado. Total: R$ " + resposta.total());
+
+        for (ItemPedido item : pedidoSalvo.getItens()) {
+            Produto produto = item.getProduto();
+            notificacaoService.notificar(produto.getVendedor(),
+                    "Você vendeu " + item.getQuantidade() + "x " + produto.getNome()
+                            + " no pedido #" + pedidoSalvo.getId());
+        }
+
+        return resposta;
     }
 
     @Transactional(readOnly = true)

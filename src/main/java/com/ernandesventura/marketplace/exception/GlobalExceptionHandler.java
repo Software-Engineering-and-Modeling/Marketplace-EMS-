@@ -4,10 +4,15 @@ package com.ernandesventura.marketplace.exception;
 import com.ernandesventura.marketplace.dto.ErroResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -48,6 +53,21 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErroResponse> tratarOperacaoInvalida(OperacaoInvalidaException ex) {
         ErroResponse erro = new ErroResponse(HttpStatus.BAD_REQUEST.value(),
                 ex.getMessage(), LocalDateTime.now());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
+    }
+
+    // Lançada pelo Spring quando um @Valid falha (ex.: login sem email).
+    // Junta as mensagens dos campos inválidos numa só: "Informe o email; Informe a senha"
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErroResponse> tratarValidacao(MethodArgumentNotValidException ex) {
+        List<String> mensagens = new ArrayList<>();
+        for (FieldError campo : ex.getBindingResult().getFieldErrors()) {
+            mensagens.add(campo.getDefaultMessage());
+        }
+        Collections.sort(mensagens); // ordem fixa: a do Spring varia a cada execução
+
+        ErroResponse erro = new ErroResponse(HttpStatus.BAD_REQUEST.value(),
+                String.join("; ", mensagens), LocalDateTime.now());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
     }
 
