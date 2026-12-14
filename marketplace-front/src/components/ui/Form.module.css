@@ -1,0 +1,120 @@
+/* Formulários de conta e de anúncio: mesmos tokens do resto do app (global.css) */
+.page {
+  width: 100%;
+  max-width: 440px;
+  margin: 24px auto;
+}
+
+.wide {
+  max-width: 560px;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0 0 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .form {
+    padding: 16px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  color: var(--text-h);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+textarea.control {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.hint {
+  font-size: 0.85rem;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.submit {
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.alert,
+.notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.alert {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.notice {
+  border: 1px solid var(--accent);
+  color: var(--text-h);
+}
+
+.footer {
+  margin: 16px 0 0;
+  text-align: center;
+}

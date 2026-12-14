@@ -37,3 +37,35 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Frontend (marketplace-front) ###
+!marketplace-front/**/.vscode/
+# Logs
+marketplace-front/**/logs
+marketplace-front/**/*.log
+marketplace-front/**/npm-debug.log*
+marketplace-front/**/yarn-debug.log*
+marketplace-front/**/yarn-error.log*
+marketplace-front/**/pnpm-debug.log*
+marketplace-front/**/lerna-debug.log*
+
+marketplace-front/**/node_modules
+marketplace-front/**/dist
+marketplace-front/**/dist-ssr
+marketplace-front/**/*.local
+
+# Editor directories and files
+marketplace-front/**/.vscode/*
+!marketplace-front/**/.vscode/extensions.json
+marketplace-front/**/.idea
+marketplace-front/**/.DS_Store
+marketplace-front/**/*.suo
+marketplace-front/**/*.ntvs*
+marketplace-front/**/*.njsproj
+marketplace-front/**/*.sln
+marketplace-front/**/*.sw?
+
+# env
+marketplace-front/**/.env
+marketplace-front/**/.env.*
+!marketplace-front/**/.env.example
